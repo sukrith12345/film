@@ -9,7 +9,7 @@
 <body>
   <header class="site-header">
     <div class="header-left">
-      <div class="logo" id="logoBtn" title="Click to edit logo">🎬</div>
+      <div id="logoBtn" class="logo" title="Click to change logo">🎬</div>
       <div class="film-info">
         <input id="filmTitleInput" class="film-title-input" placeholder="Film Title" />
         <div class="meta-row">
@@ -22,8 +22,10 @@
     <div class="header-right">
       <div class="poster-wrap">
         <img id="mainPoster" alt="Main poster" />
-        <button id="editPosterBtn" class="btn small">Change Poster</button>
-        <input type="file" id="posterFile" accept="image/*" hidden />
+        <div class="poster-controls">
+          <button id="editPosterBtn" class="btn small">Change Poster</button>
+          <input type="file" id="posterFile" accept="image/*" hidden />
+        </div>
       </div>
     </div>
   </header>
@@ -39,7 +41,7 @@
   <main class="container">
     <section id="tab-home" class="tab active">
       <div class="home-grid">
-        <div class="poster-large">
+        <div class="poster-large card">
           <img id="homePosterLarge" alt="Poster large" />
         </div>
         <div class="home-details card">
@@ -51,7 +53,9 @@
             <div class="stat">Photos: <span id="countPhotos">0</span></div>
             <div class="stat">Locations: <span id="countLocations">0</span></div>
           </div>
-          <button id="editAllBtn" class="btn">Edit Sections</button>
+          <div style="margin-top:12px">
+            <button id="editAllBtn" class="btn">Manage Sections</button>
+          </div>
         </div>
       </div>
     </section>
@@ -65,6 +69,7 @@
         </div>
       </div>
       <div id="castList" class="cards-grid"></div>
+      <div class="small-muted note">Max 20 cast members.</div>
     </section>
 
     <section id="tab-photos" class="tab">
@@ -75,6 +80,7 @@
         </div>
       </div>
       <div id="photosGrid" class="gallery-grid"></div>
+      <div class="small-muted note">Max 20 photos.</div>
     </section>
 
     <section id="tab-locations" class="tab">
@@ -85,6 +91,7 @@
         </div>
       </div>
       <div id="locationsGrid" class="cards-grid"></div>
+      <div class="small-muted note">Max 20 locations.</div>
     </section>
 
     <section id="tab-story" class="tab">
@@ -97,6 +104,7 @@
       <div class="card">
         <div id="storyPreview" class="story-preview">No story yet. Click "Edit Story" to add.</div>
       </div>
+      <div class="small-muted note">Only one story allowed.</div>
     </section>
   </main>
 
