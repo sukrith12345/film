@@ -1,11 +1,10 @@
 :root{
     --bg:#f5f7fb; --card:#fff; --accent:#0b6efd; --muted:#6b7280;
-    --glass: rgba(255,255,255,0.7);
   }
   *{box-sizing:border-box}
   body{
-    margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
-    background:var(--bg); color:#111; -webkit-font-smoothing:antialiased;
+    margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+    background:var(--bg); color:#111;
   }
   .site-header{
     display:flex; justify-content:space-between; align-items:center;
@@ -24,7 +23,7 @@
   .meta-row input{border:0;background:transparent;color:var(--muted);font-size:13px}
   .header-right{display:flex;align-items:center;gap:12px}
   .poster-wrap{display:flex;flex-direction:column;align-items:center}
-  .poster-wrap img{width:100px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
+  .poster-wrap img{width:120px;height:72px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
   .container{max-width:1100px;margin:18px auto;padding:0 16px}
   .main-nav{display:flex;gap:8px;justify-content:center;padding:12px;background:transparent}
   .nav-btn{border:0;padding:10px 14px;border-radius:8px;background:transparent;cursor:pointer;font-weight:600}
@@ -56,6 +55,7 @@
   .form-row.full{grid-template-columns:1fr}
   .small-muted{color:var(--muted);font-size:13px}
   .story-preview{white-space:pre-wrap}
+  .note{margin-top:8px;color:var(--muted);font-size:13px}
   @media (max-width:900px){
     .home-grid{grid-template-columns:1fr;gap:12px}
     .poster-large img{height:260px}
