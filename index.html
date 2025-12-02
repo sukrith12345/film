@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Film Management - Frontend</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <div class="logo" id="logoBtn" title="Click to edit logo">🎬</div>
+      <div class="film-info">
+        <input id="filmTitleInput" class="film-title-input" placeholder="Film Title" />
+        <div class="meta-row">
+          <input id="filmGenreInput" placeholder="Genre (e.g. Drama)" />
+          <input id="filmDirectorInput" placeholder="Director (optional)" />
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="poster-wrap">
+        <img id="mainPoster" alt="Main poster" />
+        <button id="editPosterBtn" class="btn small">Change Poster</button>
+        <input type="file" id="posterFile" accept="image/*" hidden />
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <button class="nav-btn active" data-tab="home">Home</button>
+    <button class="nav-btn" data-tab="cast">Cast List</button>
+    <button class="nav-btn" data-tab="photos">Photo Gallery</button>
+    <button class="nav-btn" data-tab="locations">Locations</button>
+    <button class="nav-btn" data-tab="story">Story</button>
+  </nav>
+
+  <main class="container">
+    <section id="tab-home" class="tab active">
+      <div class="home-grid">
+        <div class="poster-large">
+          <img id="homePosterLarge" alt="Poster large" />
+        </div>
+        <div class="home-details card">
+          <h2 id="homeTitle">Film Title</h2>
+          <p><strong>Genre:</strong> <span id="homeGenre">—</span></p>
+          <p><strong>Director:</strong> <span id="homeDirector">—</span></p>
+          <div class="home-stats">
+            <div class="stat">Cast: <span id="countCast">0</span></div>
+            <div class="stat">Photos: <span id="countPhotos">0</span></div>
+            <div class="stat">Locations: <span id="countLocations">0</span></div>
+          </div>
+          <button id="editAllBtn" class="btn">Edit Sections</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-cast" class="tab">
+      <div class="section-header">
+        <h2>Cast List</h2>
+        <div>
+          <button id="addCastBtn" class="btn">Add Cast</button>
+          <input id="searchCast" placeholder="Search cast..." />
+        </div>
+      </div>
+      <div id="castList" class="cards-grid"></div>
+    </section>
+
+    <section id="tab-photos" class="tab">
+      <div class="section-header">
+        <h2>Photo Gallery</h2>
+        <div>
+          <button id="addPhotoBtn" class="btn">Upload Photo</button>
+        </div>
+      </div>
+      <div id="photosGrid" class="gallery-grid"></div>
+    </section>
+
+    <section id="tab-locations" class="tab">
+      <div class="section-header">
+        <h2>Locations</h2>
+        <div>
+          <button id="addLocationBtn" class="btn">Add Location</button>
+        </div>
+      </div>
+      <div id="locationsGrid" class="cards-grid"></div>
+    </section>
+
+    <section id="tab-story" class="tab">
+      <div class="section-header">
+        <h2>Story / Script</h2>
+        <div>
+          <button id="editStoryBtn" class="btn">Edit Story</button>
+        </div>
+      </div>
+      <div class="card">
+        <div id="storyPreview" class="story-preview">No story yet. Click "Edit Story" to add.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Generic Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="modalClose" class="modal-close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
